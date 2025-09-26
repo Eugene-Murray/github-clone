@@ -1,0 +1,171 @@
+<div class="dashboard">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <div class="welcome-section mb-4">
+          <h2 class="h4 mb-3">Welcome back!</h2>
+          <p class="text-muted">
+            Here's what's happening with your repositories and activity.
+          </p>
+        </div>
+
+        <!-- Recent Repositories -->
+        <div class="repositories-section mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5">Recent repositories</h3>
+            <a href="#" class="text-decoration-none">View all</a>
+          </div>
+
+          <div class="repo-grid">
+            @for (repo of repositories(); track repo.id) {
+            <div class="repo-card">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h4 class="repo-title h6 mb-1">
+                  <i class="bi bi-folder me-2"></i>
+                  <a href="#" class="text-decoration-none">{{ repo.name }}</a>
+                </h4>
+                <span class="badge bg-secondary">{{
+                  repo.private ? "Private" : "Public"
+                }}</span>
+              </div>
+
+              <p class="repo-description text-muted mb-3">
+                {{ repo.description }}
+              </p>
+
+              <div class="repo-meta d-flex align-items-center text-muted">
+                @if (repo.language) {
+                <span class="language me-3">
+                  <span class="language-color"></span>
+                  {{ repo.language }}
+                </span>
+                }
+                <span class="stars me-3">
+                  <i class="bi bi-star me-1"></i>
+                  {{ repo.stargazers_count }}
+                </span>
+                <span class="forks me-3">
+                  <i class="bi bi-diagram-3 me-1"></i>
+                  {{ repo.forks_count }}
+                </span>
+                <span class="updated">
+                  Updated {{ repo.updated_at | date : "MMM d" }}
+                </span>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+          <h3 class="h5 mb-3">Recent activity</h3>
+          <div class="activity-feed">
+            @for (activity of recentActivity(); track $index) {
+            <div class="activity-item">
+              <div class="activity-icon">
+                @switch (activity.type) { @case ('push') {
+                <i class="bi bi-git text-success"></i>
+                } @case ('star') {
+                <i class="bi bi-star text-warning"></i>
+                } @case ('fork') {
+                <i class="bi bi-diagram-3 text-info"></i>
+                } @case ('commit') {
+                <i class="bi bi-dot text-muted"></i>
+                } }
+              </div>
+              <div class="activity-content">
+                <div class="activity-message">{{ activity.message }}</div>
+                <div class="activity-meta text-muted">
+                  <span class="repo-name">{{ activity.repo }}</span>
+                  <span class="separator">•</span>
+                  <span class="time">{{ activity.time }}</span>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Content -->
+      <div class="col-lg-4">
+        <div class="sidebar-content">
+          <!-- Quick Actions -->
+          <div class="quick-actions-widget mb-4">
+            <h4 class="h6 mb-3">Quick actions</h4>
+            <div class="d-grid gap-2">
+              <button class="btn btn-gh-primary">
+                <i class="bi bi-plus-lg me-2"></i>
+                Create repository
+              </button>
+              <button class="btn btn-gh-secondary">
+                <i class="bi bi-cloud-arrow-up me-2"></i>
+                Import repository
+              </button>
+              <button class="btn btn-gh-secondary">
+                <i class="bi bi-people me-2"></i>
+                Create organization
+              </button>
+            </div>
+          </div>
+
+          <!-- Explore Repositories -->
+          <div class="explore-widget mb-4">
+            <h4 class="h6 mb-3">Explore repositories</h4>
+            <div class="explore-item mb-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold">microsoft/vscode</div>
+                  <div class="text-muted small">Visual Studio Code</div>
+                </div>
+                <button class="btn btn-sm btn-gh-secondary">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+            </div>
+            <div class="explore-item mb-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold">angular/angular</div>
+                  <div class="text-muted small">
+                    The modern web developer's platform
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-gh-secondary">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Issues -->
+          <div class="issues-widget">
+            <h4 class="h6 mb-3">Recent issues</h4>
+            <div class="issue-item mb-2">
+              <div class="d-flex align-items-start">
+                <i class="bi bi-exclamation-circle text-success me-2 mt-1"></i>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Add dark theme support</div>
+                  <div class="text-muted small">github-clone #12</div>
+                </div>
+              </div>
+            </div>
+            <div class="issue-item">
+              <div class="d-flex align-items-start">
+                <i class="bi bi-exclamation-circle text-danger me-2 mt-1"></i>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Fix responsive layout</div>
+                  <div class="text-muted small">angular-signals #8</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

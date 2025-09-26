@@ -1,0 +1,58 @@
+.gh-header {
+  background-color: var(--gh-header-bg);
+  border-bottom: 1px solid var(--gh-border-default);
+  
+  .navbar-brand {
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: none;
+      color: var(--gh-text-white) !important;
+    }
+  }
+  
+  .nav-link {
+    color: var(--gh-header-text);
+    text-decoration: none;
+    font-weight: 500;
+    
+    &:hover {
+      color: var(--gh-text-white);
+      text-decoration: none;
+    }
+    
+    &.active {
+      color: var(--gh-text-white);
+      font-weight: 600;
+    }
+  }
+  
+  .btn-link {
+    border: none;
+    padding: 8px;
+    
+    &:hover {
+      color: var(--gh-text-white) !important;
+    }
+  }
+  
+  .gh-search {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--gh-text-white);
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    &:focus {
+      background-color: var(--gh-bg-canvas);
+      border-color: var(--gh-accent-emphasis);
+      color: var(--gh-text-primary);
+      
+      &::placeholder {
+        color: var(--gh-text-muted);
+      }
+    }
+  }
+}

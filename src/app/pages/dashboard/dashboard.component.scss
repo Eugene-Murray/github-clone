@@ -1,0 +1,141 @@
+.dashboard {
+  background-color: var(--gh-bg-canvas);
+  min-height: calc(100vh - 65px);
+  padding: 24px 0;
+  
+  .welcome-section {
+    h2 {
+      color: var(--gh-text-primary);
+      font-weight: 600;
+    }
+  }
+  
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+  
+  .repo-card {
+    background-color: var(--gh-bg-canvas);
+    border: 1px solid var(--gh-border-default);
+    border-radius: 6px;
+    padding: 16px;
+    transition: border-color 0.2s ease;
+    
+    &:hover {
+      border-color: var(--gh-border-muted);
+    }
+    
+    .repo-title a {
+      color: var(--gh-text-link);
+      font-weight: 600;
+      
+      &:hover {
+        color: var(--gh-accent-emphasis);
+        text-decoration: underline !important;
+      }
+    }
+    
+    .repo-description {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    
+    .repo-meta {
+      font-size: 12px;
+      
+      .language-color {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--gh-accent-emphasis);
+        margin-right: 4px;
+      }
+    }
+  }
+  
+  .activity-feed {
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gh-border-muted);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      .activity-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        
+        i {
+          font-size: 16px;
+        }
+      }
+      
+      .activity-content {
+        flex: 1;
+        
+        .activity-message {
+          font-size: 14px;
+          color: var(--gh-text-primary);
+          margin-bottom: 4px;
+        }
+        
+        .activity-meta {
+          font-size: 12px;
+          
+          .separator {
+            margin: 0 8px;
+          }
+          
+          .repo-name {
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+  
+  .sidebar-content {
+    .quick-actions-widget,
+    .explore-widget,
+    .issues-widget {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 6px;
+      padding: 16px;
+      
+      h4 {
+        color: var(--gh-text-primary);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+    }
+    
+    .explore-item,
+    .issue-item {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gh-border-muted);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard {
+    .repo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

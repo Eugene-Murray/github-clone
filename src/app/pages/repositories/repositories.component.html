@@ -1,0 +1,149 @@
+<div class="repositories-page">
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="page-header mb-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h3 mb-1">Repositories</h1>
+          <p class="text-muted mb-0">
+            {{ allRepositories().length }} repositories
+          </p>
+        </div>
+        <button class="btn btn-gh-primary">
+          <i class="bi bi-plus-lg me-2"></i>
+          New repository
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="filters-section mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div class="search-wrapper">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="text"
+              class="form-control gh-search"
+              placeholder="Find a repository..."
+              [value]="searchQuery()"
+              (input)="onSearch($event)"
+            />
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select
+            class="form-select"
+            [value]="filterType()"
+            (change)="onFilterChange($event)"
+          >
+            <option value="all">All repositories</option>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+            <option value="forks">Forks</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select
+            class="form-select"
+            [value]="sortBy()"
+            (change)="onSortChange($event)"
+          >
+            <option value="updated">Recently updated</option>
+            <option value="name">Name</option>
+            <option value="stars">Stars</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repository List -->
+    <div class="repositories-list">
+      @if (filteredRepositories().length === 0) {
+      <div class="empty-state text-center py-5">
+        <i class="bi bi-folder2-open display-4 text-muted mb-3"></i>
+        <h3 class="h5 mb-2">No repositories found</h3>
+        <p class="text-muted">Try adjusting your search or filter criteria.</p>
+      </div>
+      } @else { @for (repo of filteredRepositories(); track repo.id) {
+      <div class="repository-item">
+        <div class="repo-header">
+          <div class="d-flex align-items-center">
+            <h3 class="repo-name h6 mb-0 me-2">
+              <i class="bi bi-folder me-2"></i>
+              <a href="#" class="text-decoration-none">{{ repo.name }}</a>
+            </h3>
+            <span
+              class="badge"
+              [class.bg-warning]="repo.private"
+              [class.bg-success]="!repo.private"
+            >
+              {{ repo.private ? "Private" : "Public" }}
+            </span>
+            @if (repo.fork) {
+            <span class="badge bg-secondary ms-2">Fork</span>
+            }
+          </div>
+          <div class="repo-actions">
+            <button
+              class="btn btn-sm btn-gh-secondary me-2"
+              title="Star repository"
+            >
+              <i class="bi bi-star me-1"></i>
+              Star
+            </button>
+            <div class="dropdown">
+              <button
+                class="btn btn-sm btn-gh-secondary dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-three-dots"></i>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Settings</a></li>
+                <li><a class="dropdown-item" href="#">Archive</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item text-danger" href="#">Delete</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        @if (repo.description) {
+        <p class="repo-description mb-3">{{ repo.description }}</p>
+        }
+
+        <div class="repo-meta">
+          <div class="d-flex align-items-center flex-wrap">
+            @if (repo.language) {
+            <span class="meta-item me-4">
+              <span class="language-color"></span>
+              {{ repo.language }}
+            </span>
+            }
+            <span class="meta-item me-4">
+              <i class="bi bi-star me-1"></i>
+              {{ repo.stargazers_count }}
+            </span>
+            <span class="meta-item me-4">
+              <i class="bi bi-diagram-3 me-1"></i>
+              {{ repo.forks_count }}
+            </span>
+            <span class="meta-item me-4">
+              <i class="bi bi-eye me-1"></i>
+              {{ repo.watchers_count }}
+            </span>
+            <span class="meta-item">
+              Updated {{ repo.updated_at | date : "MMM d, y" }}
+            </span>
+          </div>
+        </div>
+      </div>
+      } }
+    </div>
+  </div>
+</div>

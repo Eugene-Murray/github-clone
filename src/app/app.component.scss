@@ -1,0 +1,16 @@
+.github-app {
+  min-height: 100vh;
+  background-color: var(--gh-bg-canvas);
+}
+
+.main-content {
+  min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+  flex-shrink: 0;
+}
+
+.content {
+  overflow-x: auto;
+}

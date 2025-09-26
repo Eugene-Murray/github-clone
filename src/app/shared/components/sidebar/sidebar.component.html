@@ -1,0 +1,87 @@
+<aside class="gh-sidebar">
+  <!-- User Info -->
+  <div class="user-section mb-4">
+    <div class="d-flex align-items-center mb-3">
+      <img
+        src="https://github.com/github.png"
+        alt="User Avatar"
+        class="rounded-circle me-3"
+        width="40"
+        height="40"
+      />
+      <div>
+        <h6 class="mb-0 fw-bold">GitHub User</h6>
+        <small class="text-muted">Software Developer</small>
+      </div>
+    </div>
+
+    <div class="row text-center">
+      <div class="col-4">
+        <div class="fw-bold">127</div>
+        <small class="text-muted">Repos</small>
+      </div>
+      <div class="col-4">
+        <div class="fw-bold">1.2k</div>
+        <small class="text-muted">Followers</small>
+      </div>
+      <div class="col-4">
+        <div class="fw-bold">456</div>
+        <small class="text-muted">Following</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navigation mb-4">
+    <h6 class="sidebar-heading mb-3 text-muted text-uppercase">Navigation</h6>
+    <div class="nav-items">
+      @for (item of navigationItems(); track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="gh-nav-item d-flex align-items-center"
+      >
+        <i [class]="'bi ' + item.icon + ' me-2'"></i>
+        {{ item.label }}
+      </a>
+      }
+    </div>
+  </nav>
+
+  <!-- Recent Repositories -->
+  <div class="recent-repos">
+    <h6 class="sidebar-heading mb-3 text-muted text-uppercase">
+      Recent Repositories
+    </h6>
+    <div class="repo-list">
+      @for (repo of recentRepos(); track repo.name) {
+      <div class="repo-item mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="flex-grow-1">
+            <h6 class="repo-name mb-1">
+              <i class="bi bi-folder me-1"></i>
+              {{ repo.name }}
+            </h6>
+            <div class="d-flex align-items-center text-muted">
+              <span class="language-indicator me-2">{{ repo.language }}</span>
+              <small>{{ repo.updated }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions mt-4">
+    <button class="btn btn-gh-primary w-100 mb-2">
+      <i class="bi bi-plus-lg me-2"></i>
+      New Repository
+    </button>
+    <button class="btn btn-gh-secondary w-100">
+      <i class="bi bi-cloud-arrow-up me-2"></i>
+      Import Repository
+    </button>
+  </div>
+</aside>

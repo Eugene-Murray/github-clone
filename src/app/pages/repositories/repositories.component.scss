@@ -1,0 +1,134 @@
+.repositories-page {
+  background-color: var(--gh-bg-canvas);
+  min-height: calc(100vh - 65px);
+  padding: 24px 0;
+  
+  .page-header {
+    h1 {
+      color: var(--gh-text-primary);
+      font-weight: 600;
+    }
+  }
+  
+  .filters-section {
+    .search-wrapper {
+      position: relative;
+      
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gh-text-muted);
+        pointer-events: none;
+        z-index: 2;
+      }
+      
+      .gh-search {
+        padding-left: 40px;
+      }
+    }
+  }
+  
+  .repositories-list {
+    .repository-item {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+      
+      &:hover {
+        border-color: var(--gh-border-muted);
+      }
+      
+      .repo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        
+        .repo-name {
+          a {
+            color: var(--gh-text-link);
+            font-weight: 600;
+            font-size: 20px;
+            
+            &:hover {
+              color: var(--gh-accent-emphasis);
+              text-decoration: underline !important;
+            }
+          }
+        }
+        
+        .repo-actions {
+          display: flex;
+          align-items: center;
+        }
+      }
+      
+      .repo-description {
+        color: var(--gh-text-secondary);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      
+      .repo-meta {
+        .meta-item {
+          color: var(--gh-text-muted);
+          font-size: 12px;
+          display: inline-flex;
+          align-items: center;
+          
+          .language-color {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gh-accent-emphasis);
+            margin-right: 4px;
+          }
+        }
+      }
+    }
+    
+    .empty-state {
+      background-color: var(--gh-bg-canvas);
+      border: 1px solid var(--gh-border-default);
+      border-radius: 6px;
+      padding: 48px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .repositories-page {
+    .filters-section .row {
+      gap: 12px;
+      
+      .col-md-6,
+      .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+    
+    .repository-item {
+      .repo-header {
+        flex-direction: column;
+        align-items: flex-start;
+        
+        .repo-actions {
+          margin-top: 12px;
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+      
+      .repo-meta .meta-item {
+        margin-bottom: 8px;
+      }
+    }
+  }
+}
